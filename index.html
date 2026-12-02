@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#49343a">
+  <meta name="description" content="Handmade celebration cakes, baked with love at Cake Land.">
+  <title>Cake Land — A little slice of lovely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #49343a;
+      --rose: #d99a98;
+      --cream: #fffaf3;
+      --pink: #f5e4df;
+      --sage: #dce5d8;
+      --muted: #806f70;
+      --serif: raleway-semibold, raleway, sans-serif;
+      --sans: raleway-semibold, raleway, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .top {
+      background: var(--ink);
+      color: #fffaf3;
+    }
+
+    .announcement {
+      padding: 9px 20px;
+      background: #3d2c32;
+      color: #f7ded8;
+      text-align: center;
+      font-size: .75rem;
+      letter-spacing: .12em;
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      min-height: 90px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #fffaf3;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.42rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 38px);
+    }
+
+    .nav-links a {
+      color: #f8efeb;
+      font-size: .83rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover { color: #efbcb2; }
+
+    .nav-links .order-link {
+      padding: 11px 18px;
+      border: 1px solid #d99a98;
+      border-radius: 99px;
+      color: #f7d8d1;
+    }
+
+    .phone-button {
+      cursor: pointer;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .phone-menu {
+      position: relative;
+    }
+
+    .phone-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 20;
+      width: min(290px, calc(100vw - 32px));
+      padding: 21px;
+      border: 1px solid rgba(73, 52, 58, .12);
+      border-radius: 16px;
+      background: var(--cream);
+      color: var(--ink);
+      text-align: left;
+      box-shadow: 0 16px 38px rgba(61, 44, 50, .24);
+    }
+
+    .phone-popover::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      right: 24px;
+      width: 12px;
+      height: 12px;
+      border-top: 1px solid rgba(73, 52, 58, .12);
+      border-left: 1px solid rgba(73, 52, 58, .12);
+      background: var(--cream);
+      transform: rotate(45deg);
+    }
+
+    .phone-popover-eyebrow {
+      margin: 0 0 7px;
+      color: #b27170;
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .phone-popover-title {
+      margin: 0 0 7px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .phone-popover-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    .phone-popover-call {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 17px;
+      padding: 12px 14px;
+      border-radius: 99px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: .88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .phone-popover-call:hover {
+      background: #63484f;
+      transform: translateY(-1px);
+    }
+
+    .phone-popover-call svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .phone-popover .phone-popover-email {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid #eadbd4;
+      color: var(--ink);
+      font-size: .76rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .phone-popover .phone-popover-email:hover,
+    .phone-popover .phone-popover-email:focus-visible { color: var(--ink); }
+
+    .phone-popover .phone-popover-email svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      fill: currentColor;
+    }
+
+    .phone-popover[hidden] {
+      display: none;
+    }
+
+    .hero {
+      min-height: 590px;
+      position: relative;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(61, 43, 48, .91) 0%, rgba(61, 43, 48, .76) 42%, rgba(61, 43, 48, .12) 100%),
+        url("assets/hero-biscuit-cake.jpg") center 48% / cover;
+    }
+
+    .hero-content {
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 80px 32px 95px;
+      color: #fffaf3;
+    }
+
+    .eyebrow {
+      margin: 0 0 17px;
+      color: #f0c2b9;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1, h2, h3 { font-family: var(--serif); }
+
+    h1 {
+      max-width: 610px;
+      margin-bottom: 20px;
+      font-size: clamp(3.2rem, 7vw, 5.6rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    h1 em { color: #f0c2b9; font-weight: 500; }
+
+    .hero-copy {
+      max-width: 455px;
+      margin-bottom: 30px;
+      color: #f4e9e4;
+      font-size: 1.02rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 99px;
+      background: #e7aaa4;
+      color: #402d33;
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #f0bcb5; }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 92px 32px;
+    }
+
+    .section-heading {
+      max-width: 590px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow { color: #b27170; }
+
+    h2 {
+      margin-bottom: 13px;
+      font-size: clamp(2.2rem, 4vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.16;
+    }
+
+    .section-heading p:last-child { margin-bottom: 0; color: var(--muted); }
+
+    .flavours {
+      background:
+        linear-gradient(rgba(248, 236, 231, .92), rgba(248, 236, 231, .92)),
+        url("assets/cakeland-texture.jpg") center / cover;
+    }
+
+    .flavour-grid {
+      max-width: 1136px;
+      margin: 0 auto;
+      padding: 0 32px 92px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .flavour-menu {
+      padding: 26px;
+      border-radius: 12px;
+      background: var(--cream);
+      box-shadow: 0 8px 26px rgba(73, 52, 58, .06);
+    }
+
+    .flavour-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 7px;
+      border-radius: 12px;
+      background: var(--pink);
+    }
+
+    .flavour-thumbnails--cupcakes {
+      background:
+        linear-gradient(rgba(245, 228, 223, .78), rgba(245, 228, 223, .78)),
+        url("assets/cakeland-texture.jpg") center / cover;
+    }
+
+    .flavour-thumbnails--cupcakes img {
+      filter: saturate(.92) sepia(.06);
+    }
+
+    .flavour-thumbnails img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: block;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 2px solid var(--cream);
+      background: var(--pink);
+      position: relative;
+      transition: transform .3s ease;
+    }
+
+    .flavour-menu h3 {
+      margin-bottom: 18px;
+      text-align: center;
+      font-size: 1.7rem;
+    }
+
+    .flavour-item {
+      padding: 14px 0;
+      border-top: 1px solid #eadbd4;
+    }
+
+    .flavour-item h4 {
+      margin: 0 0 5px;
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      font-weight: 600;
+    }
+
+    .flavour-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .flavour-cake-art {
+      margin-top: 30px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fffaf3, #f5e4df);
+    }
+
+    .flavour-cake-art img {
+      width: min(100%, 180px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      mix-blend-mode: multiply;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      grid-template-rows: 210px 210px;
+      gap: 14px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: 4px solid var(--cream);
+      background: var(--pink);
+      object-fit: cover;
+      position: relative;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .gallery-grid img:first-child { grid-row: span 2; }
+    @media (hover: hover) {
+      .flavour-thumbnails img:hover {
+        z-index: 1;
+        transform: scale(1.06);
+        box-shadow: 0 12px 28px rgba(73, 52, 58, .22);
+      }
+
+      .gallery-grid img:hover {
+        z-index: 1;
+        transform: scale(1.06);
+        box-shadow: 0 12px 28px rgba(73, 52, 58, .22);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flavour-thumbnails img,
+      .gallery-grid img { transition: none; }
+
+      .flavour-thumbnails img:hover,
+      .gallery-grid img:hover { transform: none; }
+    }
+
+    .testimonials {
+      background: var(--sage);
+      text-align: center;
+    }
+
+    .macaron-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .quote {
+      max-width: 770px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .testimonial-slides { display: grid; }
+
+    .testimonial-slide {
+      grid-area: 1 / 1;
+      visibility: hidden;
+    }
+
+    .testimonial-slide[aria-hidden="false"] { visibility: visible; }
+
+    .quote-mark {
+      display: block;
+      margin-bottom: 10px;
+      color: #a56d6c;
+      font-family: var(--serif);
+      font-size: 4.5rem;
+      line-height: .8;
+    }
+
+    blockquote {
+      margin: 0 auto 20px;
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.5;
+    }
+
+    .quote cite {
+      color: #665755;
+      font-size: .85rem;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .carousel-arrow {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #a56d6c;
+      border-radius: 50%;
+      background: transparent;
+      color: #665755;
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.2rem;
+    }
+
+    .carousel-arrow:hover { background: rgba(255, 250, 243, .6); }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: 1px solid #a56d6c;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .carousel-dot[aria-current="true"] { background: #a56d6c; }
+
+    .carousel-arrow:focus-visible,
+    .carousel-dot:focus-visible {
+      outline: 3px solid #806f70;
+      outline-offset: 3px;
+    }
+
+    .footer {
+      padding: 58px 32px 22px;
+      background: var(--ink);
+      color: #fffaf3;
+    }
+
+    .footer-main {
+      max-width: 1136px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .footer h2 { margin-bottom: 12px; font-size: 1.8rem; }
+    .footer p { margin-bottom: 7px; color: #e0d1cc; font-size: .9rem; }
+    .footer .eyebrow { margin-bottom: 8px; }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 17px;
+    }
+
+    .socials a {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #9a7c7b;
+      border-radius: 50%;
+      color: #f2c5bd;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .socials a:hover { background: #f2c5bd; color: var(--ink); }
+    .socials svg { width: 19px; height: 19px; fill: currentColor; }
+
+    .copyright {
+      max-width: 1136px;
+      margin: 0 auto;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 250, 243, .17);
+      color: #cbbab6;
+      font-size: .76rem;
+    }
+
+    @media (max-width: 760px) {
+      .nav-wrap { min-height: 76px; padding: 14px 20px; flex-wrap: wrap; gap: 12px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 10px; padding-bottom: 4px; }
+      .nav-links a { font-size: .75rem; }
+      .nav-links .order-link { padding: 8px 11px; }
+      .hero { min-height: 540px; background-position: 58% center; }
+      .hero-content { padding: 78px 24px; }
+      .section { padding: 72px 22px; }
+      .flavour-grid { padding: 0 22px 72px; grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 190px 160px 160px; }
+      .gallery-grid img:first-child { grid-row: auto; grid-column: span 2; }
+      .footer { padding: 48px 24px 20px; }
+      .footer-main { flex-direction: column; gap: 26px; }
+    }
+
+    @media (max-width: 380px) {
+      .brand-logo { width: 52px; height: 52px; }
+      .brand-name { font-size: 1.15rem; }
+      .nav-links a { font-size: .68rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="announcement">LITTLE MOMENTS, BIG CAKE ENERGY · BAKED FRESH EVERY DAY</div>
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Cake Land home">
+        <img class="brand-logo" src="assets/cakeland-logo.jpg" alt="">
+        <span class="brand-name">Cake Land</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#flavours">Flavours</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <div class="phone-menu">
+          <button class="order-link phone-button" type="button" data-open-phone aria-expanded="false" aria-controls="phone-popover">Contact</button>
+          <div class="phone-popover" id="phone-popover" role="dialog" aria-labelledby="phone-popover-title" hidden>
+            <p class="phone-popover-eyebrow">Get in touch</p>
+            <h2 class="phone-popover-title" id="phone-popover-title">Let's talk cake</h2>
+            <p class="phone-popover-copy">Questions about a celebration? We'd love to help you choose the right cake.</p>
+            <a class="phone-popover-call" href="tel:0870631225">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.56 3.58.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.19 2.46.56 3.58a1 1 0 01-.25 1.01l-2.19 2.2z"/></svg>
+              Call 087 063 1225
+            </a>
+            <a class="phone-popover-email" href="mailto:cakelandbyanitavenczel@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <span>cakelandbyanitavenczel@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Small-batch · Made with love</p>
+        <h1>A little slice<br>of <em>lovely.</em></h1>
+        <p class="hero-copy">Thoughtful, handmade cakes for the days you want to make unforgettable. Baked from scratch, shared with joy.</p>
+        <a class="button" href="#flavours">Find your flavour <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="flavours" id="flavours">
+      <div class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Baked for every kind of celebration</p>
+          <h2>Find your favourite flavour</h2>
+          <p>Choose from our handmade cakes and cupcakes, filled and finished with love.</p>
+        </div>
+      </div>
+      <div class="flavour-grid">
+        <section class="flavour-menu" aria-labelledby="cake-flavours-heading">
+          <div class="flavour-thumbnails">
+            <img src="assets/cake-chocolate.jpg" alt="Chocolate cake with chocolate-covered strawberries and a slice served">
+            <img src="assets/cake-white-roses.jpg" alt="Elegant white celebration cake decorated with sugar roses">
+            <img src="assets/cake-pastel-macarons.png" alt="Pastel birthday cake decorated with colorful spheres and macarons">
+          </div>
+          <h3 id="cake-flavours-heading">Cake Flavours</h3>
+          <div class="flavour-item">
+            <h4>Vanilla</h4>
+            <p>Light vanilla sponge filled with vanilla buttercream and jam.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Chocolate Fudge</h4>
+            <p>Rich and moist chocolate cake filled with Belgian chocolate buttercream.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Red Velvet</h4>
+            <p>A smooth, scarlet-coloured layer cake with a hint of cocoa, filled with vanilla buttercream or cream cheese.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Lemon Drizzle</h4>
+            <p>A zingy, moist lemon cake filled with lemon curd and vanilla buttercream or cream cheese.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Oreo Cream Cheese</h4>
+            <p>Chocolate sponge filled with Oreo cream cheese.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Strawberry Cream Cheese</h4>
+            <p>Light vanilla sponge filled with strawberry jam and strawberry cream cheese.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Chocolate Ganache</h4>
+            <p>Light cocoa sponge filled with Belgian milk chocolate ganache.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>White Chocolate Raspberry</h4>
+            <p>Light vanilla sponge filled with raspberry jam and white chocolate cream.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Black Forest Gateau</h4>
+            <p>Chocolate sponge filled with cherry filling and freshly whipped white chocolate cream.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Coffee</h4>
+            <p>Rich coffee-soaked cake filled with coffee buttercream.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Salted Caramel</h4>
+            <p>Vanilla sponge filled with salted caramel sauce and salted caramel buttercream.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Belgian Chocolate Biscuit Cake</h4>
+            <p>Choose milk or white chocolate. Optional fillings include marshmallows, Maltesers, Rolos, and more.</p>
+          </div>
+        </section>
+
+        <section class="flavour-menu" aria-labelledby="cupcake-flavours-heading">
+          <div class="flavour-thumbnails flavour-thumbnails--cupcakes">
+            <img src="assets/cupcakes-assorted.jpeg" alt="Assorted cupcakes topped with pink, chocolate, cookies-and-cream, and colorful frosting">
+            <a href="https://www.instagram.com/cakelandbyanitavenczel/p/DHN5BCoML5W/" target="_blank" rel="noopener noreferrer" aria-label="View these cupcakes on Instagram">
+              <img src="assets/cupcake-raspberry.jpg" alt="Fresh cupcakes with vanilla frosting and raspberries">
+            </a>
+            <img src="assets/cupcake-st-patricks.jpeg" alt="Vanilla cupcakes decorated with green and orange sprinkles for St. Patrick's Day">
+          </div>
+          <h3 id="cupcake-flavours-heading">Cupcake Flavours</h3>
+          <div class="flavour-item">
+            <h4>Vanilla</h4>
+            <p>Light vanilla sponge filled with vanilla buttercream and jam.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Chocolate</h4>
+            <p>Chocolate cupcake with Belgian chocolate ganache.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Lemon</h4>
+            <p>Vanilla cupcake filled with lemon drizzle and cream cheese.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Strawberry</h4>
+            <p>Vanilla cupcake filled with strawberry jam and strawberry cream cheese icing.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Raspberry</h4>
+            <p>Vanilla cupcake filled with raspberry jam and raspberry cream cheese icing.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Oreo</h4>
+            <p>Chocolate cupcake with an Oreo biscuit and Oreo cream cheese.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Salted Caramel</h4>
+            <p>Vanilla cupcake filled with salted caramel and topped with salted caramel buttercream.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Red Velvet</h4>
+            <p>Red velvet cupcake with cream cheese icing.</p>
+          </div>
+          <div class="flavour-item">
+            <h4>Coffee</h4>
+            <p>Vanilla cupcake soaked with coffee and topped with coffee buttercream.</p>
+          </div>
+          <div class="flavour-cake-art" aria-hidden="true">
+            <img src="assets/cupcake-drawing.jpg" alt="">
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <p class="eyebrow">A little inspiration</p>
+        <h2>Sweet things, lately</h2>
+        <p>Birthday candles, happy tears, and one-more-slice moments from our little kitchen.</p>
+      </div>
+      <div class="gallery-grid">
+        <img src="assets/gallery-black-cake-linen.jpeg" alt="Black tiered birthday cake decorated with gold leaf and flowers against a cream background">
+        <img src="assets/gallery-gold-white-cake.jpeg" alt="White celebration cake with gold details and sculpted white flowers">
+        <img src="assets/gallery-birthday-cake.jpeg" alt="White birthday cake decorated with pastel spheres, a gold number two, and a cat figure">
+        <img src="assets/gallery-knitting-cake.jpeg" alt="Three views of a white 70th birthday cake decorated with knitting, sewing, and flowers">
+        <img src="assets/gallery-cupcakes.jpeg" alt="Cupcakes decorated with colorful buttercream flowers and fondant designs">
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div class="section">
+        <div class="quote">
+          <p class="eyebrow">Kind words, full hearts · sample reviews</p>
+          <div class="testimonial-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Sample customer testimonials">
+            <div class="testimonial-slides" aria-live="polite" aria-atomic="true">
+              <article class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>Anita made the most beautiful cake for my daughter's 3rd birthday. Anita incredible talent, that was a pleasure to deal with! x</blockquote>
+                <cite>- Elaine O'Riordan -</cite>
+              </article>
+              <article class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>Anita’s creativity and attention to detail makes every cake a fantastic centrepiece for any celebration.</blockquote>
+                <cite>- Ethna Kenny -</cite>
+              </article>
+              <article class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>Anita made the most amazing cake for our little girl's birthday. The design and decorations were incredible! </blockquote>
+                <cite>- Anne Smith -</cite>
+              </article>
+              <article class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>Got my son's 1st birthday cake today . It was so well done !! and by far the nicest tasting cake I've had in a long time</blockquote>
+                <cite>- Gertie O’Leary Collin -<cite>
+              </article>
+              <article class="testimonial-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>Thank you so much for the most beautiful birthday cake. From start to finish best customer service and I'll be back for more for sure.</blockquote>
+                <cite>- Robin Sibbs -</cite>
+              </article>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Previous testimonial">←</button>
+              <div class="carousel-dots" role="group" aria-label="Choose a testimonial">
+                <button class="carousel-dot" type="button" data-carousel-slide="0" aria-label="Show testimonial 1" aria-current="true"></button>
+                <button class="carousel-dot" type="button" data-carousel-slide="1" aria-label="Show testimonial 2"></button>
+                <button class="carousel-dot" type="button" data-carousel-slide="2" aria-label="Show testimonial 3"></button>
+                <button class="carousel-dot" type="button" data-carousel-slide="3" aria-label="Show testimonial 4"></button>
+                <button class="carousel-dot" type="button" data-carousel-slide="4" aria-label="Show testimonial 5"></button>
+              </div>
+              <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next testimonial">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="macaron-banner" aria-label="Cake Land macarons">
+      <img src="assets/macaron-banner.jpg" alt="Rows of colorful macarons in pink, turquoise, yellow, and orange">
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="#home">
+          <img class="brand-logo" src="assets/cakeland-logo.jpg" alt="">
+          <span class="brand-name">Cake Land</span>
+        </a>
+        <p style="margin-top: 15px">A little sweetness, made close to home.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Come say hello</p>
+        <h2>Find our little bakery</h2>
+        <p>26 Chestnut Grove, Carrigaline</p>
+        <p>P43PY60</p>
+        <p>087-063-1225</p>
+      </div>
+      <div>
+        <p class="eyebrow">Follow the frosting</p>
+        <p>Fresh bakes &amp; behind-the-scenes sweetness.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/cakelandbyanitavenczel/" target="_blank" rel="noopener noreferrer" aria-label="Visit Cake Land on Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2h-3v3.2h3V21h3.9z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/cakelandbyanitavenczel/" target="_blank" rel="noopener noreferrer" aria-label="Visit Cake Land on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Cake Land. Baked with love.</div>
+  </footer>
+  <script>
+    const phonePopover = document.querySelector("#phone-popover");
+    const openPhoneButton = document.querySelector("[data-open-phone]");
+
+    if (phonePopover && openPhoneButton) {
+      openPhoneButton.addEventListener("click", () => {
+        const isOpen = !phonePopover.hidden;
+        phonePopover.hidden = isOpen;
+        openPhoneButton.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!phonePopover.hidden && !event.target.closest(".phone-menu")) {
+          phonePopover.hidden = true;
+          openPhoneButton.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !phonePopover.hidden) {
+          phonePopover.hidden = true;
+          openPhoneButton.setAttribute("aria-expanded", "false");
+          openPhoneButton.focus();
+        }
+      });
+    }
+
+    const carousel = document.querySelector("[data-carousel]");
+    if (carousel) {
+      const slides = Array.from(carousel.querySelectorAll(".testimonial-slide"));
+      const dots = Array.from(carousel.querySelectorAll("[data-carousel-slide]"));
+      let activeIndex = 0;
+
+      const showSlide = (index) => {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          slide.setAttribute("aria-hidden", String(slideIndex !== activeIndex));
+        });
+        dots.forEach((dot, dotIndex) => {
+          if (dotIndex === activeIndex) {
+            dot.setAttribute("aria-current", "true");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+      };
+
+      carousel.querySelector("[data-carousel-prev]").addEventListener("click", () => {
+        showSlide(activeIndex - 1);
+      });
+      carousel.querySelector("[data-carousel-next]").addEventListener("click", () => {
+        showSlide(activeIndex + 1);
+      });
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => showSlide(index));
+      });
+    }
+  </script>
+</body>
+</html>
