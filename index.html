@@ -564,6 +564,55 @@
       object-fit: contain;
     }
 
+    #gallery .gallery-grid img:not([aria-hidden="true"]) { cursor: zoom-in; }
+
+    .gallery-lightbox {
+      width: min(94vw, 1100px);
+      max-width: none;
+      max-height: 94vh;
+      padding: 58px 18px 18px;
+      border: 1px solid rgba(255, 250, 243, .2);
+      border-radius: 16px;
+      background: #2d2225;
+      color: #fffaf3;
+    }
+
+    .gallery-lightbox::backdrop {
+      background: rgba(20, 14, 16, .84);
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-lightbox-image {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(94vh - 90px);
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .gallery-lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 250, 243, .35);
+      border-radius: 50%;
+      background: transparent;
+      color: #fffaf3;
+      font: inherit;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .gallery-lightbox-close:focus-visible {
+      outline: 3px solid #efbcb2;
+      outline-offset: 3px;
+    }
+
     @media (hover: hover) {
       .flavour-thumbnails img:hover {
         z-index: 1;
@@ -1094,7 +1143,53 @@
     </div>
     <div class="copyright">© 2026 Cakeland.</div>
   </footer>
+  <dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Gallery image preview">
+    <button class="gallery-lightbox-close" type="button" data-gallery-lightbox-close aria-label="Close image preview" autofocus>&times;</button>
+    <img class="gallery-lightbox-image" data-gallery-lightbox-image alt="">
+  </dialog>
   <script>
+    const galleryGrid = document.querySelector("#gallery .gallery-grid");
+    const galleryLightbox = document.querySelector("[data-gallery-lightbox]");
+    const galleryLightboxImage = galleryLightbox?.querySelector("[data-gallery-lightbox-image]");
+    const galleryLightboxClose = galleryLightbox?.querySelector("[data-gallery-lightbox-close]");
+
+    if (galleryGrid && galleryLightbox && galleryLightboxImage && galleryLightboxClose) {
+      const galleryImageSelector = 'img:not([aria-hidden="true"])';
+      const openGalleryImage = (image) => {
+        galleryLightboxImage.src = image.currentSrc || image.src;
+        galleryLightboxImage.alt = image.alt;
+        galleryLightbox.showModal();
+      };
+
+      galleryGrid.querySelectorAll(galleryImageSelector).forEach((image) => {
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-haspopup", "dialog");
+      });
+
+      galleryGrid.addEventListener("click", (event) => {
+        const image = event.target.closest(galleryImageSelector);
+        if (image && galleryGrid.contains(image)) openGalleryImage(image);
+      });
+
+      galleryGrid.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        const image = event.target.closest(galleryImageSelector);
+        if (!image || !galleryGrid.contains(image)) return;
+        event.preventDefault();
+        openGalleryImage(image);
+      });
+
+      galleryLightboxClose.addEventListener("click", () => galleryLightbox.close());
+      galleryLightbox.addEventListener("click", (event) => {
+        if (event.target === galleryLightbox) galleryLightbox.close();
+      });
+      galleryLightbox.addEventListener("close", () => {
+        galleryLightboxImage.removeAttribute("src");
+        galleryLightboxImage.alt = "";
+      });
+    }
+
     const menuToggle = document.querySelector("[data-menu-toggle]");
     const primaryNavigation = document.querySelector("#primary-navigation");
 
