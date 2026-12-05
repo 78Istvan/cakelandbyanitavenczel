@@ -92,6 +92,35 @@
       gap: clamp(18px, 3vw, 38px);
     }
 
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 250, 243, .35);
+      border-radius: 999px;
+      background: transparent;
+      color: #fffaf3;
+      font: inherit;
+      font-size: .82rem;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-width: 2;
+    }
+
+    .menu-toggle:focus-visible {
+      outline: 3px solid #efbcb2;
+      outline-offset: 3px;
+    }
+
     .nav-links a {
       color: #f8efeb;
       font-size: .83rem;
@@ -705,11 +734,27 @@
       font-size: .76rem;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       .nav-wrap { min-height: 76px; padding: 14px 20px; flex-wrap: wrap; gap: 12px; }
-      .nav-links { width: 100%; justify-content: space-between; gap: 10px; padding-bottom: 4px; }
-      .nav-links a { font-size: .75rem; }
-      .nav-links .order-link { padding: 8px 11px; }
+      .menu-toggle { display: inline-flex; margin-left: auto; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px;
+        border: 1px solid rgba(255, 250, 243, .14);
+        border-radius: 14px;
+        background: #3d2c32;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 10px 12px; font-size: .85rem; }
+      .nav-links .phone-menu { width: 100%; }
+      .nav-links .phone-button { width: 100%; text-align: left; }
+    }
+
+    @media (max-width: 760px) {
       .hero { min-height: 540px; background-position: 58% center; }
       .hero-content { padding: 78px 24px; }
       .section { padding: 72px 22px; }
@@ -752,10 +797,15 @@
         <img class="brand-logo" src="assets/cakeland-logo.jpg" alt="">
         <span class="brand-name">Cakeland</span>
       </a>
-      <div class="nav-links">
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu">
+        <span>Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="nav-links" id="primary-navigation">
         <a href="#home">Home</a>
         <a href="#flavours">Flavours</a>
         <a href="#size-guide">Size Guide</a>
+        <a href="#prices">Prices</a>
         <a href="#gallery">Gallery</a>
         <a href="#testimonials">Testimonials</a>
         <div class="phone-menu">
@@ -909,7 +959,7 @@
         <h2 id="size-guide-heading">Cake Size Guide</h2>
       </div>
       <img class="size-guide-image" src="assets/cake-size-guide.png" alt="Cake size guide showing dessert and finger slice counts for cakes from 6 to 12 inches">
-      <div class="size-guide-pricing" aria-labelledby="size-guide-pricing-title">
+      <div class="size-guide-pricing" id="prices" aria-labelledby="size-guide-pricing-title">
         <h3 class="size-guide-pricing-title" id="size-guide-pricing-title">Prices at a glance</h3>
         <p class="size-guide-pricing-intro">All cakes are individually priced based on size and design. Most cakes are 4-5” tall and 4 layers.</p>
         <div class="size-guide-price-grid">
@@ -937,7 +987,7 @@
       </div>
       <div class="gallery-grid">
         <div class="gallery-collage">
-          <img class="gallery-feature" src="assets/gallery-custom-01.jpeg" alt="Custom cake with a 50th birthday shopper and cat decorations">
+          <img class="gallery-feature" src="assets/gallery-dog-yarn-cake.png" alt="Pink 80th birthday cake decorated with three dogs and knitting details">
           <div class="gallery-small-grid">
             <img src="assets/gallery-custom-02.jpeg" alt="Pink hot air balloon celebration cake">
             <img src="assets/gallery-custom-04.jpeg" alt="White and gold engagement cake with balloons and navy decorations">
@@ -955,7 +1005,7 @@
               <img class="gallery-gold-card-foreground" src="assets/gallery-custom-gold-background.png" alt="White and gold 60th birthday cake against a warm brown background">
             </div>
           </div>
-          <img class="gallery-feature" src="assets/gallery-custom-03.jpeg" alt="White medical retirement cake with sculpted figures">
+          <img class="gallery-feature" src="assets/gallery-car-birthday-cake.png" alt="White 40th birthday cake decorated with a blue sports car">
         </div>
       </div>
     </section>
@@ -1045,6 +1095,38 @@
     <div class="copyright">© 2026 Cakeland.</div>
   </footer>
   <script>
+    const menuToggle = document.querySelector("[data-menu-toggle]");
+    const primaryNavigation = document.querySelector("#primary-navigation");
+
+    if (menuToggle && primaryNavigation) {
+      const setMenuOpen = (isOpen) => {
+        primaryNavigation.classList.toggle("is-open", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      };
+
+      menuToggle.addEventListener("click", () => {
+        setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+      });
+
+      primaryNavigation.addEventListener("click", (event) => {
+        if (event.target.closest('a[href^="#"]')) setMenuOpen(false);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (menuToggle.getAttribute("aria-expanded") === "true" && !event.target.closest(".nav-wrap")) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+    }
+
     const phonePopover = document.querySelector("#phone-popover");
     const openPhoneButton = document.querySelector("[data-open-phone]");
 
