@@ -522,7 +522,7 @@
     .gallery-collage {
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      grid-template-rows: 420px;
+      grid-template-rows: clamp(460px, 38vw, 520px);
       gap: 14px;
     }
 
@@ -543,6 +543,10 @@
 
     .gallery-feature {
       min-width: 0;
+    }
+
+    @media (min-width: 761px) {
+      .gallery-feature { object-position: center top; }
     }
 
     .gallery-small-grid {
