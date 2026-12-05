@@ -148,31 +148,46 @@
     }
 
     .phone-popover {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      z-index: 20;
-      width: min(290px, calc(100vw - 32px));
-      padding: 21px;
+      position: fixed;
+      inset: 0;
+      width: min(390px, calc(100vw - 32px));
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 32px);
+      margin: auto;
+      padding: 25px 21px 21px;
       border: 1px solid rgba(73, 52, 58, .12);
-      border-radius: 16px;
+      border-radius: 18px;
       background: var(--cream);
       color: var(--ink);
       text-align: left;
       box-shadow: 0 16px 38px rgba(61, 44, 50, .24);
+      font: inherit;
+      overflow: auto;
     }
 
-    .phone-popover::before {
-      content: "";
+    .phone-popover::backdrop {
+      background: rgba(26, 18, 21, .62);
+      backdrop-filter: blur(3px);
+    }
+
+    .phone-popover-close {
       position: absolute;
-      top: -6px;
-      right: 24px;
-      width: 12px;
-      height: 12px;
-      border-top: 1px solid rgba(73, 52, 58, .12);
-      border-left: 1px solid rgba(73, 52, 58, .12);
-      background: var(--cream);
-      transform: rotate(45deg);
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #eadbd4;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .phone-popover-close:focus-visible {
+      outline: 3px solid #b27170;
+      outline-offset: 3px;
     }
 
     .phone-popover-eyebrow {
@@ -189,6 +204,7 @@
       font-size: 1.25rem;
       font-weight: 600;
       line-height: 1.2;
+      padding-right: 32px;
     }
 
     .phone-popover-copy {
@@ -250,10 +266,6 @@
       fill: currentColor;
     }
 
-    .phone-popover[hidden] {
-      display: none;
-    }
-
     .hero {
       min-height: 590px;
       position: relative;
@@ -305,11 +317,15 @@
     .button {
       display: inline-block;
       padding: 14px 23px;
+      border: 0;
       border-radius: 99px;
       background: #e7aaa4;
       color: #402d33;
       font-size: .84rem;
       font-weight: 700;
+      font-family: inherit;
+      line-height: inherit;
+      cursor: pointer;
       text-decoration: none;
       transition: transform .2s ease, background .2s ease;
     }
@@ -862,19 +878,6 @@
         <a href="#testimonials">Testimonials</a>
         <div class="phone-menu">
           <button class="order-link phone-button" type="button" data-open-phone aria-expanded="false" aria-controls="phone-popover">Contact</button>
-          <div class="phone-popover" id="phone-popover" role="dialog" aria-labelledby="phone-popover-title" hidden>
-            <p class="phone-popover-eyebrow"></p>
-            <h2 class="phone-popover-title" id="phone-popover-title">Get in touch</h2>
-            <p class="phone-popover-copy">Questions about a celebration? I am happy to help you choose the right cake.</p>
-            <a class="phone-popover-call" href="tel:0870631225">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.56 3.58.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.19 2.46.56 3.58a1 1 0 01-.25 1.01l-2.19 2.2z"/></svg>
-              Call 087 063 1225
-            </a>
-            <a class="phone-popover-email" href="mailto:cakelandbyanitavenczel@gmail.com">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              <span>cakelandbyanitavenczel@gmail.com</span>
-            </a>
-          </div>
         </div>
       </div>
     </nav>
@@ -886,7 +889,7 @@
         <p class="eyebrow">HANDCRAFTED · BAKED TO ORDER</p>
         <h1>Life is better<br>with <em>cake.</em></h1>
         <p class="hero-copy">Cakeland is a registered and fully insured family business since 2014.</p>
-        <a class="button" href="#flavours">Find your flavour <span aria-hidden="true">→</span></a>
+        <button class="button" type="button" data-open-phone aria-expanded="false" aria-controls="phone-popover">Contact <span aria-hidden="true">→</span></button>
       </div>
     </section>
 
@@ -1150,6 +1153,20 @@
     <button class="gallery-lightbox-close" type="button" data-gallery-lightbox-close aria-label="Close image preview" autofocus>&times;</button>
     <img class="gallery-lightbox-image" data-gallery-lightbox-image alt="">
   </dialog>
+  <dialog class="phone-popover" id="phone-popover" aria-labelledby="phone-popover-title">
+    <button class="phone-popover-close" type="button" data-close-phone aria-label="Close contact card">&times;</button>
+    <p class="phone-popover-eyebrow"></p>
+    <h2 class="phone-popover-title" id="phone-popover-title">Get in touch</h2>
+    <p class="phone-popover-copy">Questions about a celebration? I am happy to help you choose the right cake.</p>
+    <a class="phone-popover-call" href="tel:0870631225">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.56 3.58.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.19 2.46.56 3.58a1 1 0 01-.25 1.01l-2.19 2.2z"/></svg>
+      Call 087 063 1225
+    </a>
+    <a class="phone-popover-email" href="mailto:cakelandbyanitavenczel@gmail.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <span>cakelandbyanitavenczel@gmail.com</span>
+    </a>
+  </dialog>
   <script>
     const galleryGrid = document.querySelector("#gallery .gallery-grid");
     const galleryLightbox = document.querySelector("[data-gallery-lightbox]");
@@ -1208,7 +1225,7 @@
       });
 
       primaryNavigation.addEventListener("click", (event) => {
-        if (event.target.closest('a[href^="#"]')) setMenuOpen(false);
+        if (event.target.closest('a[href^="#"], [data-open-phone]')) setMenuOpen(false);
       });
 
       document.addEventListener("click", (event) => {
@@ -1226,28 +1243,33 @@
     }
 
     const phonePopover = document.querySelector("#phone-popover");
-    const openPhoneButton = document.querySelector("[data-open-phone]");
+    const openPhoneButtons = Array.from(document.querySelectorAll("[data-open-phone]"));
+    const closePhoneButton = phonePopover?.querySelector("[data-close-phone]");
 
-    if (phonePopover && openPhoneButton) {
-      openPhoneButton.addEventListener("click", () => {
-        const isOpen = !phonePopover.hidden;
-        phonePopover.hidden = isOpen;
-        openPhoneButton.setAttribute("aria-expanded", String(!isOpen));
+    if (phonePopover && openPhoneButtons.length && closePhoneButton) {
+      const setPhoneExpanded = (isExpanded) => {
+        openPhoneButtons.forEach((button) => {
+          button.setAttribute("aria-expanded", String(isExpanded));
+        });
+      };
+
+      openPhoneButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          phonePopover.showModal();
+          setPhoneExpanded(true);
+        });
       });
 
-      document.addEventListener("click", (event) => {
-        if (!phonePopover.hidden && !event.target.closest(".phone-menu")) {
-          phonePopover.hidden = true;
-          openPhoneButton.setAttribute("aria-expanded", "false");
-        }
+      closePhoneButton.addEventListener("click", () => {
+        phonePopover.close();
       });
 
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !phonePopover.hidden) {
-          phonePopover.hidden = true;
-          openPhoneButton.setAttribute("aria-expanded", "false");
-          openPhoneButton.focus();
-        }
+      phonePopover.addEventListener("click", (event) => {
+        if (event.target === phonePopover) phonePopover.close();
+      });
+
+      phonePopover.addEventListener("close", () => {
+        setPhoneExpanded(false);
       });
     }
 
