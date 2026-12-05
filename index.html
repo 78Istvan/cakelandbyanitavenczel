@@ -330,9 +330,11 @@
     .size-guide .section-heading { padding: 0 32px; }
 
     .size-guide-image {
-      width: 100%;
+      width: calc(100% - 64px);
+      max-width: 1072px;
       height: auto;
       display: block;
+      margin: 0 auto;
     }
 
     .size-guide-pricing {
@@ -809,6 +811,7 @@
       .section { padding: 72px 22px; }
       .size-guide.section { padding: 72px 0; }
       .size-guide .section-heading { padding: 0 22px; }
+      .size-guide-image { width: calc(100% - 44px); }
       .size-guide-pricing {
         width: calc(100% - 40px);
         margin-top: 32px;
