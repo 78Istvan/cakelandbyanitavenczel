@@ -274,7 +274,7 @@
       overflow: hidden;
       background:
         linear-gradient(90deg, rgba(61, 43, 48, .91) 0%, rgba(61, 43, 48, .76) 42%, rgba(61, 43, 48, .12) 100%),
-        url("assets/hero-christmas-treats.png") center 48% / cover;
+        var(--hero-image, url("assets/hero-christmas-treats.png")) center 48% / cover;
     }
 
     .hero-content {
@@ -1307,6 +1307,48 @@
         dot.addEventListener("click", () => showSlide(index));
       });
     }
+
+    async function applySeasonalImages() {
+      try {
+        const response = await fetch("data.json", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Image data request failed (${response.status}).`);
+        const data = await response.json();
+        const safeImageUrl = (value) => {
+          if (typeof value !== "string" || value.trim() === "") return null;
+          const url = new URL(value, window.location.href);
+          if (
+            !["http:", "https:"].includes(url.protocol)
+            || (window.location.protocol === "https:" && url.protocol !== "https:")
+            || (url.origin !== window.location.origin && url.hostname !== "res.cloudinary.com")
+          ) return null;
+          return url.href;
+        };
+
+        const hero = document.querySelector(".hero");
+        const heroUrl = safeImageUrl(data.hero?.url);
+        if (hero && heroUrl) {
+          hero.style.setProperty("--hero-image", `url(${JSON.stringify(heroUrl)})`);
+        }
+
+        const galleryImages = galleryGrid
+          ? Array.from(galleryGrid.querySelectorAll('img:not([aria-hidden="true"])'))
+          : [];
+        if (Array.isArray(data.gallery) && data.gallery.length === galleryImages.length) {
+          data.gallery.forEach((image, index) => {
+            const imageUrl = safeImageUrl(image?.url);
+            if (!imageUrl) return;
+            galleryImages[index].src = imageUrl;
+            if (typeof image.alt === "string") galleryImages[index].alt = image.alt;
+            const backdrop = galleryImages[index].closest(".gallery-gold-card")?.querySelector(".gallery-gold-card-backdrop");
+            if (backdrop) backdrop.src = imageUrl;
+          });
+        }
+      } catch (error) {
+        console.error("Unable to load seasonal images from data.json.", error);
+      }
+    }
+
+    applySeasonalImages();
   </script>
 </body>
 </html>

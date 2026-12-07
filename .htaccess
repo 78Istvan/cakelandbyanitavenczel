@@ -1,0 +1,3 @@
+<FilesMatch "^(?:\.env(?:\..*)?|config\.php|bootstrap\.php|uploads\.json|\.image-data-.*)$">
+  Require all denied
+</FilesMatch>

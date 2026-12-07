@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "url": "assets/hero-christmas-treats.png",
+    "alt": "Seasonal cupcakes and Christmas treats"
+  },
+  "gallery": [
+    {
+      "url": "assets/gallery-dog-yarn-cake.png",
+      "alt": "Pink 80th birthday cake decorated with three dogs and knitting details"
+    },
+    {
+      "url": "assets/gallery-custom-02.jpeg",
+      "alt": "Pink hot air balloon celebration cake"
+    },
+    {
+      "url": "assets/gallery-custom-04.jpeg",
+      "alt": "White and gold engagement cake with balloons and navy decorations"
+    },
+    {
+      "url": "assets/gallery-custom-06.jpeg",
+      "alt": "Blue Batman themed birthday cake"
+    },
+    {
+      "url": "assets/gallery-custom-05.jpeg",
+      "alt": "Black and white striped bow cake"
+    },
+    {
+      "url": "assets/gallery-custom-13.jpeg",
+      "alt": "Green communion cake decorated with a cross, leaves, and gold details"
+    },
+    {
+      "url": "assets/gallery-custom-08.jpeg",
+      "alt": "Chocolate 18th birthday cake with gold topper and sweets"
+    },
+    {
+      "url": "assets/gallery-custom-09.jpeg",
+      "alt": "White Winnie the Pooh themed birthday cake"
+    },
+    {
+      "url": "assets/gallery-custom-gold-background.png",
+      "alt": "White and gold 60th birthday cake against a warm brown background"
+    },
+    {
+      "url": "assets/gallery-car-birthday-cake.png",
+      "alt": "White 40th birthday cake decorated with a blue sports car"
+    }
+  ]
+}
